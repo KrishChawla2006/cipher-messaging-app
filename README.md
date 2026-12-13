@@ -70,7 +70,7 @@ Cipher/
 
 Managed via Alembic migrations in `backend/alembic/versions/`:
 
-- `users`: UUID PK, unique indexed `username`, optional unique `email`/`phone`, `password_hash`, `display_name`, `avatar_url`, `bio`, `color`, `is_online`, `last_seen`, `is_verified`, timestamps.
+- `users`: UUID PK, unique indexed `username`, optional unique `phone`, `password_hash`, `display_name`, `bio`, `color`, `is_online`, `last_seen`, `is_verified`, timestamps.
 - `contacts`: `owner_user_id`, `contact_user_id`, unique pair constraint, `owner_user_id != contact_user_id` check constraint.
 - `conversations`: `type` (`direct` | `group`), `name`, `avatar_url`, `color`, `created_by`, unique `direct_conversation_key` from sorted participant IDs.
 - `conversation_members`: `conversation_id`, `user_id`, `role` (`admin` | `member`), `is_muted`, `is_archived`, unique `(conversation_id, user_id)`.
@@ -205,7 +205,7 @@ npm run build
 - **No genuine E2E encryption:** Messages are stored in plaintext in SQLite; encryption badges represent Signal-inspired UI only.
 - **Disappearing messages:** Application-level `expires_at` filtering hides expired messages from API responses rather than performing cryptographic key erasure.
 - **Voice & video calls:** Header call buttons are UI placeholders and do not initiate WebRTC media streams.
-- **Development OTP:** Verification uses a fixed development code (`123456`) with no SMS gateway.
+- with no SMS gateway.
 
 ## 16. Security Disclaimer
 
